@@ -1,26 +1,22 @@
+"use client";
+
 import Image from "next/image";
-import Link from "next/link";
-import { withRef } from "@/lib/links";
+import { useState } from "react";
 import type { Product } from "@/lib/types";
 import { PriceBlock } from "./PriceBlock";
 
 type Props = {
   product: Product;
-  partnerSlug: string;
-  refParam?: string | null;
   onOrder: (product: Product) => void;
 };
 
-export function ProductCard({ product, partnerSlug, refParam, onOrder }: Props) {
-  const href = withRef(
-    `/partner/${partnerSlug}/product/${product.slug}`,
-    refParam,
-  );
+export function ProductCard({ product, onOrder }: Props) {
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const cover = product.images[0] ?? "";
 
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm transition hover:shadow-md">
-      <Link href={href} className="relative aspect-square bg-black/[0.03]">
+      <div className="relative aspect-square bg-black/[0.03]">
         {cover ? (
           <Image
             src={cover}
@@ -42,16 +38,14 @@ export function ProductCard({ product, partnerSlug, refParam, onOrder }: Props) 
             </span>
           ) : null}
         </div>
-      </Link>
+      </div>
       <div className="flex flex-1 flex-col p-4">
         <p className="text-[11px] font-medium uppercase tracking-wide text-black/40">
           {product.brand}
         </p>
-        <Link href={href}>
-          <h3 className="mt-1 line-clamp-2 text-sm font-semibold leading-snug text-[var(--foreground)] hover:text-[var(--brand)]">
-            {product.name}
-          </h3>
-        </Link>
+        <h3 className="mt-1 text-sm font-semibold leading-snug text-[var(--foreground)]">
+          {product.name}
+        </h3>
         <p className="mt-2 line-clamp-2 text-xs text-black/55">
           {product.shortDescription}
         </p>
@@ -59,12 +53,14 @@ export function ProductCard({ product, partnerSlug, refParam, onOrder }: Props) 
           <PriceBlock product={product} compact />
         </div>
         <div className="mt-4 flex flex-1 flex-wrap gap-2">
-          <Link
-            href={href}
+          <button
+            type="button"
+            onClick={() => setDetailsOpen((v) => !v)}
             className="inline-flex flex-1 min-w-[120px] items-center justify-center rounded-full border border-black/10 py-2 text-center text-xs font-semibold text-[var(--foreground)] transition hover:border-[var(--brand)] hover:text-[var(--brand)]"
+            aria-expanded={detailsOpen}
           >
-            Подробнее
-          </Link>
+            {detailsOpen ? "Свернуть" : "Подробнее"}
+          </button>
           <button
             type="button"
             onClick={() => onOrder(product)}
@@ -73,6 +69,46 @@ export function ProductCard({ product, partnerSlug, refParam, onOrder }: Props) 
             Заказать
           </button>
         </div>
+
+        {detailsOpen ? (
+          <div className="mt-4 space-y-4 border-t border-black/8 pt-4 text-left text-sm">
+            <p className="text-xs text-black/45">Объём: {product.volume}</p>
+            <section>
+              <h4 className="text-xs font-semibold uppercase tracking-wide text-[var(--brand)]">
+                Описание
+              </h4>
+              <p className="mt-2 whitespace-pre-line leading-relaxed text-black/75">
+                {product.fullDescription}
+              </p>
+            </section>
+            <section>
+              <h4 className="text-xs font-semibold uppercase tracking-wide text-[var(--brand)]">
+                Состав
+              </h4>
+              <p className="mt-2 whitespace-pre-line leading-relaxed text-black/75">
+                {product.composition}
+              </p>
+            </section>
+            <section>
+              <h4 className="text-xs font-semibold uppercase tracking-wide text-[var(--brand)]">
+                Способ применения
+              </h4>
+              <p className="mt-2 whitespace-pre-line leading-relaxed text-black/75">
+                {product.howToUse}
+              </p>
+            </section>
+            <div className="rounded-xl bg-[var(--brand-light)]/60 p-3">
+              <PriceBlock product={product} />
+            </div>
+            <button
+              type="button"
+              onClick={() => setDetailsOpen(false)}
+              className="w-full rounded-full border border-black/10 py-2.5 text-xs font-semibold text-black/70 transition hover:border-[var(--brand)] hover:text-[var(--brand)]"
+            >
+              Свернуть описание
+            </button>
+          </div>
+        ) : null}
       </div>
     </article>
   );

@@ -149,8 +149,6 @@ export function PartnerShell({
                 <ProductCard
                   key={p.id}
                   product={p}
-                  partnerSlug={partner.slug}
-                  refParam={refEffective}
                   onOrder={(prod) => openLead(prod)}
                 />
               ))}
@@ -184,7 +182,7 @@ export function PartnerShell({
         partnerAvatarUrl={partner.avatar}
       />
 
-      <div className="h-24" aria-hidden />
+      <div className="h-32 sm:h-28" aria-hidden />
     </>
   );
 }

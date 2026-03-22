@@ -72,14 +72,20 @@ export function LeadForm({
   }
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-end justify-center p-4 sm:items-center">
+    <div className="fixed inset-0 z-[100] flex items-end justify-center sm:items-center sm:p-4">
       <button
         type="button"
         className="absolute inset-0 bg-black/40"
         aria-label="Закрыть"
         onClick={onClose}
       />
-      <div className="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+      <div
+        className="relative flex max-h-[min(92vh,100%)] w-full max-w-md flex-col rounded-t-2xl bg-white shadow-xl sm:max-h-[90vh] sm:rounded-2xl"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="lead-form-title"
+      >
+        <div className="max-h-[min(92vh,100%)] overflow-y-auto overscroll-contain p-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-5 sm:p-6 sm:pb-6">
         <div className="mb-4 flex items-start justify-between gap-4">
           <div className="flex min-w-0 flex-1 gap-3">
             {partnerAvatarUrl ? (
@@ -94,7 +100,10 @@ export function LeadForm({
               </div>
             ) : null}
             <div className="min-w-0">
-              <h2 className="text-lg font-semibold text-[var(--foreground)]">
+              <h2
+                id="lead-form-title"
+                className="text-lg font-semibold text-[var(--foreground)]"
+              >
                 Заявка
               </h2>
               {partnerName ? (
@@ -183,6 +192,7 @@ export function LeadForm({
             </button>
           </form>
         )}
+        </div>
       </div>
     </div>
   );
