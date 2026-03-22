@@ -59,6 +59,8 @@ export type Partner = {
   phone?: string;
   telegramUrl: string;
   whatsappUrl: string;
+  /** Ссылка «Стать партнёром»; если не задана — открывается WhatsApp с текстом заявки */
+  becomePartnerUrl?: string | null;
   refCode: string;
   /** @deprecated используйте heroVideos */
   videoEmbedUrl: string | null;

@@ -4,9 +4,10 @@ import type { Partner } from "@/lib/types";
 
 type Props = {
   partner: Partner;
+  onBecomePartner: () => void;
 };
 
-export function HeroPartner({ partner }: Props) {
+export function HeroPartner({ partner, onBecomePartner }: Props) {
   const primary = partner.heroVideos?.[0];
 
   return (
@@ -38,6 +39,13 @@ export function HeroPartner({ partner }: Props) {
               >
                 Смотреть каталог
               </a>
+              <button
+                type="button"
+                onClick={onBecomePartner}
+                className="inline-flex items-center justify-center rounded-full border-2 border-[var(--brand)] bg-white px-6 py-3 text-sm font-semibold text-[var(--brand)] shadow-sm transition hover:bg-[var(--brand-light)]"
+              >
+                Стать партнёром
+              </button>
               <a
                 href={partner.telegramUrl}
                 target="_blank"

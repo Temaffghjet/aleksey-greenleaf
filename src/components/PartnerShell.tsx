@@ -35,6 +35,9 @@ export function PartnerShell({
   const [q, setQ] = useState("");
   const [leadOpen, setLeadOpen] = useState(false);
   const [leadProduct, setLeadProduct] = useState<Product | null>(null);
+  const [leadSource, setLeadSource] = useState<"lead_form" | "become_partner">(
+    "lead_form",
+  );
 
   const filtered = useMemo(() => {
     const bySearch = q.trim() ? searchProducts(q) : null;
@@ -49,7 +52,14 @@ export function PartnerShell({
   }, [cat, q]);
 
   function openLead(p?: Product) {
+    setLeadSource("lead_form");
     setLeadProduct(p ?? null);
+    setLeadOpen(true);
+  }
+
+  function openBecomePartner() {
+    setLeadSource("become_partner");
+    setLeadProduct(null);
     setLeadOpen(true);
   }
 
@@ -58,7 +68,7 @@ export function PartnerShell({
   return (
     <>
       <Header partner={partner} refParam={refEffective} />
-      <HeroPartner partner={partner} />
+      <HeroPartner partner={partner} onBecomePartner={openBecomePartner} />
 
       <VideoSection
         videos={partner.heroVideos?.slice(1) ?? []}
@@ -173,6 +183,7 @@ export function PartnerShell({
         onClose={() => {
           setLeadOpen(false);
           setLeadProduct(null);
+          setLeadSource("lead_form");
         }}
         partnerId={partner.id}
         productId={leadProduct?.id}
@@ -180,6 +191,7 @@ export function PartnerShell({
         refCode={refEffective}
         partnerName={partner.name}
         partnerAvatarUrl={partner.avatar}
+        source={leadSource}
       />
 
       {/* запас под нижнюю панель (поднята от края ~1rem) */}

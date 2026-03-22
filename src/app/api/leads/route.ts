@@ -1,7 +1,7 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { NextResponse } from "next/server";
-import { sendLeadToTelegram } from "@/lib/telegram";
+import { getTelegramChatIds, sendLeadToTelegram } from "@/lib/telegram";
 import { getSupabaseAdmin } from "@/lib/supabase-server";
 
 const isVercel = () => Boolean(process.env.VERCEL);
@@ -101,7 +101,9 @@ export async function POST(request: Request) {
       console.error("[leads] Telegram:", tg.error);
     }
 
-    const hasTelegram = Boolean(process.env.TELEGRAM_BOT_TOKEN);
+    const hasTelegram =
+      Boolean(process.env.TELEGRAM_BOT_TOKEN) &&
+      getTelegramChatIds().length > 0;
     const notified = telegramOk;
 
     if (savedToDb || notified) {
@@ -117,7 +119,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           error:
-            "Сервер не настроен: добавьте в Vercel переменные SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY и/или TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID.",
+            "Сервер не настроен: добавьте в Vercel переменные SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY и/или TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID (или TELEGRAM_CHAT_IDS).",
         },
         { status: 503 },
       );

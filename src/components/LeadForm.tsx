@@ -13,6 +13,8 @@ type Props = {
   refCode?: string | null;
   partnerName?: string | null;
   partnerAvatarUrl?: string | null;
+  /** В API/telegram: become_partner | lead_form */
+  source?: "lead_form" | "become_partner";
 };
 
 export function LeadForm({
@@ -24,6 +26,7 @@ export function LeadForm({
   refCode,
   partnerName,
   partnerAvatarUrl,
+  source = "lead_form",
 }: Props) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -68,7 +71,7 @@ export function LeadForm({
           telegram,
           comment,
           ref: refCode ?? undefined,
-          source: "lead_form",
+          source,
         }),
       });
       if (!res.ok) {
@@ -133,7 +136,9 @@ export function LeadForm({
                   id="lead-form-title"
                   className="text-lg font-semibold text-[var(--foreground)]"
                 >
-                  Заявка
+                  {source === "become_partner"
+                    ? "Заявка на партнёрство"
+                    : "Заявка"}
                 </h2>
                 {partnerName ? (
                   <p className="mt-0.5 text-sm font-medium text-[var(--brand)]">
@@ -144,7 +149,9 @@ export function LeadForm({
                   <p className="mt-1 text-sm text-black/60">{productName}</p>
                 ) : (
                   <p className="mt-1 text-sm text-black/60">
-                    Оставьте контакты — перезвоню или напишу в мессенджер.
+                    {source === "become_partner"
+                      ? "Оставьте контакты — расскажу варианты сотрудничества и отвечу в Telegram."
+                      : "Оставьте контакты — перезвоню или напишу в мессенджер."}
                   </p>
                 )}
               </div>
@@ -206,7 +213,11 @@ export function LeadForm({
                   rows={3}
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
-                  placeholder="Количество, удобное время звонка…"
+                  placeholder={
+                    source === "become_partner"
+                      ? "Опыт, город, удобные каналы связи…"
+                      : "Количество, удобное время звонка…"
+                  }
                 />
               </div>
               {error ? (

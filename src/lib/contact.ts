@@ -13,3 +13,17 @@ export function telHref(phone: string): string {
     : `+${phone.replace(/\D/g, "")}`;
   return `tel:${normalized}`;
 }
+
+/** Добавляет предзаполненный текст к ссылке wa.me / api.whatsapp.com */
+export function whatsappUrlWithPrefilledText(
+  whatsappUrl: string,
+  text: string,
+): string {
+  try {
+    const u = new URL(whatsappUrl);
+    u.searchParams.set("text", text);
+    return u.toString();
+  } catch {
+    return whatsappUrl;
+  }
+}
