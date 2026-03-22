@@ -16,6 +16,10 @@ export const metadata: Metadata = {
   title: "Каталог Greenleaf — партнёрский прайс",
   description:
     "Персональная витрина продукции Greenleaf: уход, гигиена, товары для дома. Заказ и консультация у партнёра.",
+  icons: {
+    icon: [{ url: "/favicon.png", type: "image/png", sizes: "32x32" }],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180" }],
+  },
 };
 
 /** safe-area для нижней панели и модалок на iPhone / в браузере */

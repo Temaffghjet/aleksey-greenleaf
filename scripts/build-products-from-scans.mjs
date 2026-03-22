@@ -19,8 +19,12 @@ const ROOT = join(__dirname, "..", "..", "web_scans");
 const OUT = join(__dirname, "..", "data", "products.generated.json");
 const CATALOG = join(__dirname, "..", "data", "catalog.json");
 
-/** Страница партнёра / без товарных блоков */
-const SKIP_DIRS = new Set(["f84c589a3a12", "840777442033"]);
+/** Страница партнёра / без товарных блоков / устаревшая выгрузка (заменена на 84a327216027) */
+const SKIP_DIRS = new Set([
+  "f84c589a3a12",
+  "840777442033",
+  "ddde4e7cf62a",
+]);
 
 /**
  * Папка скана → id категории витрины (catalog.json categories).
@@ -54,6 +58,7 @@ const SCAN_TO_CATEGORY = {
   /** Эко — средства для стирки */
   "ddde4e7cf62a": "eco_laundry",
   "224b9fd03d3b": "eco_laundry",
+  "84a327216027": "eco_laundry",
   /** Эко — средства для дома */
   "b4204c08023b": "eco_home",
   "cc7bb8a3f290": "eco_home",
