@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useId, useState } from "react";
+import { createPortal } from "react-dom";
 import type { Product } from "@/lib/types";
 import { PriceBlock } from "./PriceBlock";
 
@@ -47,9 +48,14 @@ function ProductDetailContent({ product }: { product: Product }) {
 
 export function ProductCard({ product, onOrder }: Props) {
   const [detailsOpen, setDetailsOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const cover = product.images[0] ?? "";
   const detailsRegionId = useId();
   const dialogTitleId = useId();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (!detailsOpen) return;
@@ -145,84 +151,95 @@ export function ProductCard({ product, onOrder }: Props) {
               </button>
             </div>
 
-            {/* Десктоп: широкое модальное окно, фото слева — текст справа */}
-            <div
-              className="fixed inset-0 z-[70] hidden items-center justify-center p-4 sm:p-6 lg:flex"
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby={dialogTitleId}
-            >
-              <button
-                type="button"
-                className="absolute inset-0 bg-black/45 backdrop-blur-[2px]"
-                aria-label="Закрыть окно"
-                onClick={() => setDetailsOpen(false)}
-              />
-              <div className="relative flex max-h-[min(90vh,880px)] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl lg:max-h-[85vh] lg:flex-row">
-                <div className="relative aspect-square w-full shrink-0 bg-gradient-to-b from-black/[0.02] to-black/[0.04] lg:aspect-auto lg:w-[min(42%,320px)] lg:min-w-[260px] lg:max-w-[340px]">
-                  {cover ? (
-                    <Image
-                      src={cover}
-                      alt=""
-                      fill
-                      className="object-contain p-6"
-                      sizes="320px"
-                      priority
+            {/* Десктоп: портал в body — иначе overflow-hidden у карточки обрезает fixed */}
+            {mounted
+              ? createPortal(
+                  <div
+                    className="fixed inset-0 z-[70] hidden items-center justify-center p-3 sm:p-5 lg:flex"
+                    style={{
+                      paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))",
+                      paddingTop: "max(0.75rem, env(safe-area-inset-top))",
+                    }}
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby={dialogTitleId}
+                  >
+                    <button
+                      type="button"
+                      className="absolute inset-0 bg-black/45 backdrop-blur-[2px]"
+                      aria-label="Закрыть окно"
+                      onClick={() => setDetailsOpen(false)}
                     />
-                  ) : (
-                    <div className="flex h-full min-h-[200px] items-center justify-center text-sm text-black/35">
-                      Нет фото
-                    </div>
-                  )}
-                </div>
-                <div className="flex min-h-0 min-w-0 flex-1 flex-col border-t border-black/[0.06] lg:border-l lg:border-t-0">
-                  <div className="flex shrink-0 items-start justify-between gap-3 border-b border-black/[0.06] px-5 py-4">
-                    <div className="min-w-0 pr-2">
-                      <p className="text-[11px] font-medium uppercase tracking-wide text-black/40">
-                        {product.brand}
-                      </p>
-                      <h2
-                        id={dialogTitleId}
-                        className="mt-1 text-base font-semibold leading-snug text-[var(--foreground)] sm:text-lg"
-                      >
-                        {product.name}
-                      </h2>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setDetailsOpen(false)}
-                      className="shrink-0 rounded-full p-2 text-black/45 transition hover:bg-black/[0.06] hover:text-black/80"
-                      aria-label="Закрыть"
-                    >
-                      <span className="text-2xl leading-none" aria-hidden>
-                        ×
-                      </span>
-                    </button>
-                  </div>
-                  <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4">
-                    <div className="space-y-4 text-sm">
-                      <ProductDetailContent product={product} />
-                    </div>
-                  </div>
-                  <div className="flex shrink-0 flex-wrap gap-2 border-t border-black/[0.06] bg-black/[0.02] px-5 py-4">
-                    <button
-                      type="button"
-                      onClick={() => onOrder(product)}
-                      className="inline-flex min-h-[44px] min-w-[140px] flex-1 items-center justify-center rounded-full bg-[var(--brand)] px-4 text-sm font-semibold text-white"
-                    >
-                      Заказать
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setDetailsOpen(false)}
-                      className="inline-flex min-h-[44px] min-w-[120px] flex-1 items-center justify-center rounded-full border border-black/12 bg-white px-4 text-sm font-semibold text-black/75 transition hover:border-black/20"
-                    >
-                      Закрыть
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
+                    <div className="relative flex w-full max-w-4xl min-h-0 max-h-[min(90vh,calc(100dvh-2rem))] flex-col overflow-hidden rounded-2xl bg-white shadow-2xl lg:flex-row">
+                      <div className="relative flex w-full shrink-0 items-center justify-center border-b border-black/[0.06] bg-gradient-to-b from-black/[0.02] to-black/[0.04] p-4 sm:p-5 lg:max-h-[min(90vh,calc(100dvh-2rem))] lg:w-[min(36%,280px)] lg:min-w-[200px] lg:max-w-[300px] lg:self-stretch lg:border-b-0 lg:border-r">
+                        <div className="relative aspect-square w-full max-w-[280px] shrink-0">
+                          {cover ? (
+                            <Image
+                              src={cover}
+                              alt=""
+                              fill
+                              className="object-contain p-2 sm:p-4"
+                              sizes="280px"
+                              priority
+                            />
+                          ) : (
+                            <div className="flex aspect-square items-center justify-center text-sm text-black/35">
+                              Нет фото
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                        <div className="flex min-h-0 min-w-0 flex-1 flex-col border-t border-black/[0.06] lg:border-t-0">
+                          <div className="flex shrink-0 items-start justify-between gap-3 border-b border-black/[0.06] px-4 py-3 sm:px-5 sm:py-4">
+                            <div className="min-w-0 pr-2">
+                              <p className="text-[11px] font-medium uppercase tracking-wide text-black/40">
+                                {product.brand}
+                              </p>
+                              <h2
+                                id={dialogTitleId}
+                                className="mt-1 text-base font-semibold leading-snug text-[var(--foreground)] sm:text-lg"
+                              >
+                                {product.name}
+                              </h2>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => setDetailsOpen(false)}
+                              className="shrink-0 rounded-full p-2 text-black/45 transition hover:bg-black/[0.06] hover:text-black/80"
+                              aria-label="Закрыть"
+                            >
+                              <span className="text-2xl leading-none" aria-hidden>
+                                ×
+                              </span>
+                            </button>
+                          </div>
+                          <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-4 py-3 sm:px-5 sm:py-4">
+                            <div className="space-y-4 text-sm">
+                              <ProductDetailContent product={product} />
+                            </div>
+                          </div>
+                          <div className="flex shrink-0 flex-wrap gap-2 border-t border-black/[0.06] bg-black/[0.02] px-4 py-3 sm:px-5 sm:py-4">
+                            <button
+                              type="button"
+                              onClick={() => onOrder(product)}
+                              className="inline-flex min-h-[44px] min-w-[140px] flex-1 items-center justify-center rounded-full bg-[var(--brand)] px-4 text-sm font-semibold text-white"
+                            >
+                              Заказать
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setDetailsOpen(false)}
+                              className="inline-flex min-h-[44px] min-w-[120px] flex-1 items-center justify-center rounded-full border border-black/12 bg-white px-4 text-sm font-semibold text-black/75 transition hover:border-black/20"
+                            >
+                              Закрыть
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                  </div>,
+                  document.body,
+                )
+              : null}
           </>
         ) : null}
       </div>
