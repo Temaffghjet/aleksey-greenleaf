@@ -3,7 +3,8 @@
  * Запуск из каталога catalog-site: node scripts/build-products-from-scans.mjs
  *
  * Правило для агентов и данных:
- * — Источник правды по строке прайса: `report.catalog_items[]` или `catalog.tsv` рядом с report.json.
+ * — Источник правды по строке прайса: `report.catalog_items[]`, `report.catalog_price_rows`
+ *   или `catalog.tsv` с колонками `розница` и `партнер` (опционально `title` для названий и фото).
  * — Картинка считается подтверждённой только при `image_match === "ok"` (без учёта регистра).
  * — При `missing` / `ambiguous`, пустом `image_url` или если файла с таким именем нет в images/
  *   при отсутствии доверенного URL — автоматическую эвристику не использовать: массив images пустой.
@@ -24,6 +25,9 @@ const SKIP_DIRS = new Set([
   "f84c589a3a12",
   "840777442033",
   "ddde4e7cf62a",
+  /** старые выгрузки той же страницы «эко для дома», заменены на ee5c0485142a */
+  "b4204c08023b",
+  "cc7bb8a3f290",
 ]);
 
 /**
@@ -62,6 +66,7 @@ const SCAN_TO_CATEGORY = {
   /** Эко — средства для дома */
   "b4204c08023b": "eco_home",
   "cc7bb8a3f290": "eco_home",
+  "ee5c0485142a": "eco_home",
 };
 
 function parseMetaPrices(description) {
@@ -102,6 +107,30 @@ function alignPriceTable(report, blockCount) {
   return src.slice(0, blockCount);
 }
 
+/** Строки прайса из catalog.tsv (колонки розница / партнер), в порядке блоков ОБЪЕМ. */
+function alignPriceTableFromTsvRows(tsvRows, blockCount) {
+  if (!tsvRows?.length) return null;
+  const hasRetail = tsvRows.some(
+    (r) =>
+      r &&
+      Object.prototype.hasOwnProperty.call(r, "розница") &&
+      String(r.розница ?? "").replace(/\D/g, "").length > 0,
+  );
+  if (!hasRetail) return null;
+  return tsvRows.slice(0, blockCount).map((r) => ({
+    розница: r.розница,
+    партнер: r.партнер ?? "",
+  }));
+}
+
+/** Заголовки из TSV (колонка title), если заданы для всех строк. */
+function alignCatalogTitlesFromTsvRows(tsvRows, blockCount) {
+  if (!tsvRows?.length) return null;
+  const slice = tsvRows.slice(0, blockCount);
+  if (!slice.length || !slice.every((r) => r && String(r.title ?? "").trim())) return null;
+  return slice.map((r) => String(r.title).trim());
+}
+
 /** Заголовки из прайса (для названия и подбора фото) */
 function alignCatalogTitles(report, blockCount) {
   const items = report.catalog_items;
@@ -131,24 +160,33 @@ function isImageMatchOk(match) {
 }
 
 /**
- * TSV с колонками image_url и image_match (как в выгрузке).
+ * Полный разбор catalog.tsv: заголовок = ключи объектов.
  */
-function parseCatalogTsv(text) {
+function parseCatalogTsvRows(text) {
   const lines = text.split(/\r?\n/).filter((l) => l.length > 0);
   if (lines.length < 2) return null;
-  const header = lines[0].split("\t");
-  const iMatch = header.indexOf("image_match");
-  const iUrl = header.indexOf("image_url");
-  if (iMatch < 0 || iUrl < 0) return null;
+  const header = lines[0].split("\t").map((h) => h.trim());
   const rows = [];
   for (let i = 1; i < lines.length; i++) {
     const cols = lines[i].split("\t");
-    rows.push({
-      image_match: (cols[iMatch] ?? "").trim(),
-      image_url: (cols[iUrl] ?? "").trim(),
-    });
+    const row = {};
+    for (let j = 0; j < header.length; j++) {
+      row[header[j]] = (cols[j] ?? "").trim();
+    }
+    rows.push(row);
   }
   return rows;
+}
+
+function extractImageRowsFromParsed(rows) {
+  if (!rows?.length) return null;
+  const sample = rows[0];
+  if (!Object.prototype.hasOwnProperty.call(sample, "image_match")) return null;
+  if (!Object.prototype.hasOwnProperty.call(sample, "image_url")) return null;
+  return rows.map((row) => ({
+    image_match: String(row.image_match ?? "").trim(),
+    image_url: String(row.image_url ?? "").trim(),
+  }));
 }
 
 /**
@@ -170,10 +208,17 @@ async function loadCatalogImageRows(scanDir, report, blockCount) {
   }
   const tsvPath = join(scanDir, "catalog.tsv");
   if (await pathExists(tsvPath)) {
-    const parsed = parseCatalogTsv(await readFile(tsvPath, "utf-8"));
-    if (parsed?.length) return parsed.slice(0, blockCount);
+    const parsed = parseCatalogTsvRows(await readFile(tsvPath, "utf-8"));
+    const imgRows = extractImageRowsFromParsed(parsed);
+    if (imgRows?.length) return imgRows.slice(0, blockCount);
   }
   return null;
+}
+
+async function readCatalogTsvRows(scanDir) {
+  const tsvPath = join(scanDir, "catalog.tsv");
+  if (!(await pathExists(tsvPath))) return null;
+  return parseCatalogTsvRows(await readFile(tsvPath, "utf-8"));
 }
 
 /**
@@ -579,9 +624,18 @@ async function main() {
     const raw = report.description_text || "";
     const blocks = splitBlocks(raw);
     const metaPrices = parseMetaPrices(report.meta?.description);
-    const priceTable = alignPriceTable(report, blocks.length);
-    const catalogTitles = alignCatalogTitles(report, blocks.length);
     const scanDir = join(ROOT, scanId);
+    const tsvRows = await readCatalogTsvRows(scanDir);
+    let priceTable = alignPriceTable(report, blocks.length);
+    if (!priceTable) {
+      const fromTsv = alignPriceTableFromTsvRows(tsvRows, blocks.length);
+      if (fromTsv) priceTable = fromTsv;
+    }
+    let catalogTitles = alignCatalogTitles(report, blocks.length);
+    if (!catalogTitles) {
+      const fromTsv = alignCatalogTitlesFromTsvRows(tsvRows, blocks.length);
+      if (fromTsv) catalogTitles = fromTsv;
+    }
     const catalogImageRows = await loadCatalogImageRows(
       scanDir,
       report,

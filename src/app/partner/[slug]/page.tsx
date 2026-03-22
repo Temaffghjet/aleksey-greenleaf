@@ -12,9 +12,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const partner = getPartnerBySlug(slug);
   if (!partner) return { title: "Партнёр не найден" };
+  const title = `${partner.name} — ${partner.city} | Greenleaf`;
+  const description = partner.tagline;
   return {
-    title: `${partner.name} — ${partner.city} | Greenleaf`,
-    description: partner.tagline,
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
   };
 }
 

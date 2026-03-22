@@ -12,14 +12,16 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Каталог Greenleaf — партнёрский прайс",
   description:
-    "Персональная витрина продукции Greenleaf: уход, гигиена, товары для дома. Заказ и консультация у партнёра.",
-  icons: {
-    icon: [{ url: "/favicon.png", type: "image/png", sizes: "32x32" }],
-    apple: [{ url: "/apple-icon.png", sizes: "180x180" }],
-  },
+    "Официальный партнёр Greenleaf — натуральная косметика и товары для дома без агрессивной химии по доступным ценам. Партнёрство. Франшиза.",
+  /** Иконка вкладки: файл `app/icon.svg` (конвенция Next.js), не используйте несуществующие пути в `icons` */
 };
 
 /** safe-area для нижней панели и модалок на iPhone / в браузере */
