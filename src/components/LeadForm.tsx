@@ -55,8 +55,9 @@ export function LeadForm({
         }),
       });
       if (!res.ok) {
-        const data = (await res.json()) as { error?: string };
-        throw new Error(data.error ?? "Ошибка отправки");
+        const data = (await res.json()) as { error?: string; detail?: string };
+        const msg = [data.error, data.detail].filter(Boolean).join(" — ");
+        throw new Error(msg || "Ошибка отправки");
       }
       setDone(true);
       setName("");

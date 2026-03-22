@@ -4,6 +4,8 @@ import { NextResponse } from "next/server";
 import { sendLeadToTelegram } from "@/lib/telegram";
 import { getSupabaseAdmin } from "@/lib/supabase-server";
 
+const isVercel = () => Boolean(process.env.VERCEL);
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();
@@ -39,6 +41,9 @@ export async function POST(request: Request) {
       createdAt: new Date().toISOString(),
     };
 
+    let savedToDb = false;
+    let dbError: string | null = null;
+
     const supabase = getSupabaseAdmin();
     if (supabase) {
       const { error } = await supabase.from("leads").insert({
@@ -53,23 +58,31 @@ export async function POST(request: Request) {
         status: entry.status,
       });
       if (error) {
+        dbError = error.message;
         console.error("[leads] Supabase:", error);
-        return NextResponse.json(
-          { error: "Не удалось сохранить заявку" },
-          { status: 500 },
-        );
+      } else {
+        savedToDb = true;
+      }
+    } else if (!isVercel()) {
+      try {
+        const file = path.join(process.cwd(), "data", "leads.json");
+        let existing: unknown[] = [];
+        try {
+          const raw = await fs.readFile(file, "utf-8");
+          existing = JSON.parse(raw) as unknown[];
+        } catch {
+          existing = [];
+        }
+        existing.push(entry);
+        await fs.writeFile(file, JSON.stringify(existing, null, 2), "utf-8");
+        savedToDb = true;
+      } catch (e) {
+        console.error("[leads] file:", e);
+        dbError = "file_write_failed";
       }
     } else {
-      const file = path.join(process.cwd(), "data", "leads.json");
-      let existing: unknown[] = [];
-      try {
-        const raw = await fs.readFile(file, "utf-8");
-        existing = JSON.parse(raw) as unknown[];
-      } catch {
-        existing = [];
-      }
-      existing.push(entry);
-      await fs.writeFile(file, JSON.stringify(existing, null, 2), "utf-8");
+      /* Vercel без Supabase: файловая система только для чтения */
+      dbError = "supabase_not_configured";
     }
 
     const tg = await sendLeadToTelegram({
@@ -83,11 +96,43 @@ export async function POST(request: Request) {
       ref: entry.ref,
       source: entry.source ?? undefined,
     });
-    if (!tg.ok && process.env.TELEGRAM_BOT_TOKEN) {
+    const telegramOk = tg.ok;
+    if (!telegramOk && process.env.TELEGRAM_BOT_TOKEN) {
       console.error("[leads] Telegram:", tg.error);
     }
 
-    return NextResponse.json({ ok: true });
+    const hasTelegram = Boolean(process.env.TELEGRAM_BOT_TOKEN);
+    const notified = telegramOk;
+
+    if (savedToDb || notified) {
+      return NextResponse.json({
+        ok: true,
+        saved: savedToDb,
+        notified,
+      });
+    }
+
+    /* На Vercel без Supabase и без Telegram — сохранять некуда */
+    if (!supabase && isVercel() && !hasTelegram) {
+      return NextResponse.json(
+        {
+          error:
+            "Сервер не настроен: добавьте в Vercel переменные SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY и/или TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID.",
+        },
+        { status: 503 },
+      );
+    }
+
+    return NextResponse.json(
+      {
+        error: "Не удалось сохранить заявку",
+        detail:
+          process.env.NODE_ENV === "development" && dbError
+            ? dbError
+            : undefined,
+      },
+      { status: 500 },
+    );
   } catch (e) {
     console.error("[leads]", e);
     return NextResponse.json({ error: "Не удалось сохранить" }, { status: 500 });
