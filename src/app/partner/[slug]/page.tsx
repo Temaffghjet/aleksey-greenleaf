@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getCatalog, getPartnerBySlug } from "@/lib/catalog";
+import { LINK_DESCRIPTION } from "@/lib/link-description";
 import { PartnerShell } from "@/components/PartnerShell";
 import type { Metadata } from "next";
 
@@ -13,7 +14,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const partner = getPartnerBySlug(slug);
   if (!partner) return { title: "Партнёр не найден" };
   const title = `${partner.name} — ${partner.city} | Greenleaf`;
-  const description = partner.tagline;
+  const canonicalPath = `/partner/${slug}`;
+  /** Превью ссылок — фиксированный текст, не из JSON (чтобы совпадал с макетом и не «плыл») */
+  const description = LINK_DESCRIPTION;
   return {
     title,
     description,
@@ -21,11 +24,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       type: "website",
+      siteName: "Greenleaf",
+      locale: "ru_RU",
+      url: canonicalPath,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+    },
+    alternates: {
+      canonical: canonicalPath,
     },
   };
 }

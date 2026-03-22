@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { LINK_DESCRIPTION } from "@/lib/link-description";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -16,12 +17,25 @@ const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
   (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
 
+const defaultTitle = "Каталог Greenleaf — партнёрский прайс";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Каталог Greenleaf — партнёрский прайс",
-  description:
-    "Официальный партнёр Greenleaf — натуральная косметика и товары для дома без агрессивной химии по доступным ценам. Партнёрство. Франшиза.",
-  /** Иконка вкладки: файл `app/icon.svg` (конвенция Next.js), не используйте несуществующие пути в `icons` */
+  title: defaultTitle,
+  description: LINK_DESCRIPTION,
+  openGraph: {
+    title: defaultTitle,
+    description: LINK_DESCRIPTION,
+    type: "website",
+    siteName: "Greenleaf",
+    locale: "ru_RU",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description: LINK_DESCRIPTION,
+  },
+  /** Иконка вкладки: `app/icon.svg` (конвенция Next.js) */
 };
 
 /** safe-area для нижней панели и модалок на iPhone / в браузере */
