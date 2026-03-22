@@ -1,6 +1,18 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  /** Меньше шансов, что CDN отдаст старый HTML краулерам (Telegram кэширует превью отдельно). */
+  async headers() {
+    return [
+      {
+        source: "/partner/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
+        ],
+      },
+    ];
+  },
+
   async redirects() {
     return [
       {
