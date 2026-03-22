@@ -32,6 +32,13 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# локальные заявки без Supabase
+data/leads.json
+
+# локальная симлинк на папку сканов (на сервере — отдельная загрузка или URL из каталога)
+public/web_scans
 
 # vercel
 .vercel
