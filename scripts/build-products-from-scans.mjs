@@ -172,17 +172,23 @@ async function loadCatalogImageRows(scanDir, report, blockCount) {
 }
 
 /**
- * Только при image_match=ok: локальный файл с тем же basename, что в URL, иначе HTTPS с сайта.
+ * При image_match=ok — канонический URL с прайс-сайта (в деплое нет папки public/web_scans).
  */
-function resolveProductImageFromCatalogRow(row, localFileSet, scanId) {
+function resolveProductImageFromCatalogRow(row) {
   if (!row || !isImageMatchOk(row.image_match)) return null;
   const url = normalizeImageUrl(row.image_url);
-  if (!url) return null;
-  const base = basenameFromImageUrl(url);
-  if (base && localFileSet.has(base)) {
-    return `/web_scans/${scanId}/images/${encodeURIComponent(base)}`;
+  return url || null;
+}
+
+/** Совпадение по имени файла в report.images → HTTPS (для эвристики, когда выбран локальный файл). */
+function findRemoteUrlForBasename(report, basename) {
+  if (!basename || !Array.isArray(report?.images)) return null;
+  const target = basename.toLowerCase();
+  for (const u of report.images) {
+    const name = basenameFromImageUrl(u);
+    if (name.toLowerCase() === target) return normalizeImageUrl(u);
   }
-  return url;
+  return null;
 }
 
 /**
@@ -588,9 +594,7 @@ async function main() {
     if (useStrictCatalogImages) {
       for (let bi = 0; bi < blocks.length; bi++) {
         const row = catalogImageRows[bi];
-        const url = row
-          ? resolveProductImageFromCatalogRow(row, localFileSet, scanId)
-          : null;
+        const url = row ? resolveProductImageFromCatalogRow(row) : null;
         assignedByBlock[bi] = url
           ? { kind: url.startsWith("/") ? "local" : "remote", url, basename: null }
           : null;
@@ -648,8 +652,10 @@ async function main() {
       if (pick?.kind === "local") {
         if (pick.url) images.push(pick.url);
         else if (pick.basename) {
+          const remote = findRemoteUrlForBasename(report, pick.basename);
           images.push(
-            `/web_scans/${scanId}/images/${encodeURIComponent(pick.basename)}`,
+            remote ??
+              `/web_scans/${scanId}/images/${encodeURIComponent(pick.basename)}`,
           );
         }
       } else if (pick?.kind === "remote" && pick.url) {
