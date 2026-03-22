@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { telHref } from "@/lib/contact";
 
 type Props = {
@@ -21,14 +23,25 @@ export function StickyContact({
   partnerName,
   phone,
 }: Props) {
-  return (
-    <div className="fixed bottom-0 left-0 right-0 z-30 flex justify-center px-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-1 pointer-events-none sm:px-4 sm:pb-[max(1rem,env(safe-area-inset-bottom))]">
-      <div className="pointer-events-auto w-full max-w-[min(100%,24rem)] overflow-hidden rounded-t-[1.35rem] rounded-b-2xl border border-black/[0.08] bg-white/97 shadow-[0_-8px_32px_rgba(0,0,0,0.08)] backdrop-blur-md sm:flex sm:max-w-lg sm:items-stretch sm:rounded-full sm:rounded-b-2xl sm:border sm:py-2 sm:pl-3 sm:pr-2">
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const bar = (
+    <div
+      className="pointer-events-none fixed left-0 right-0 z-[50] flex justify-center px-2 pt-1 sm:px-4"
+      style={{
+        /* отступ от нижнего края вьюпорта — иначе панель визуально обрезается */
+        bottom: "max(1rem, env(safe-area-inset-bottom, 0px))",
+      }}
+    >
+      <div className="pointer-events-auto w-full max-w-[min(100%,24rem)] rounded-t-[1.35rem] rounded-b-2xl border border-black/[0.08] bg-white/97 shadow-[0_-8px_32px_rgba(0,0,0,0.08)] backdrop-blur-md sm:flex sm:max-w-lg sm:items-stretch sm:rounded-full sm:rounded-b-2xl sm:border sm:py-2.5 sm:pl-3 sm:pr-2">
         <div
           className="mx-auto mt-1.5 h-1 w-10 shrink-0 rounded-full bg-black/10 sm:hidden"
           aria-hidden
         />
-        {/* Ряд 1: фото + заказ + звонок */}
         <div className="flex items-center gap-2 px-2 pb-1 pt-2 sm:contents sm:gap-2 sm:px-0 sm:py-0">
           {avatarUrl ? (
             <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border-2 border-[var(--brand)]/20 ring-1 ring-black/[0.06] sm:h-11 sm:w-11">
@@ -57,8 +70,7 @@ export function StickyContact({
             </a>
           ) : null}
         </div>
-        {/* Ряд 2: мессенджеры */}
-        <div className="mt-1 flex gap-2 border-t border-black/[0.06] px-2 pb-2 pt-2.5 sm:mt-0 sm:ml-2 sm:flex-1 sm:items-center sm:border-t-0 sm:px-0 sm:pb-0 sm:pt-0 sm:pl-2">
+        <div className="mt-1 flex gap-2 border-t border-black/[0.06] px-2 pb-2.5 pt-2.5 sm:mt-0 sm:ml-2 sm:flex-1 sm:items-center sm:border-t-0 sm:px-0 sm:pb-2 sm:pt-0 sm:pl-2">
           <a
             href={telegramUrl}
             target="_blank"
@@ -79,4 +91,7 @@ export function StickyContact({
       </div>
     </div>
   );
+
+  if (!mounted) return null;
+  return createPortal(bar, document.body);
 }

@@ -182,7 +182,8 @@ export function PartnerShell({
         partnerAvatarUrl={partner.avatar}
       />
 
-      <div className="h-32 sm:h-28" aria-hidden />
+      {/* запас под нижнюю панель (поднята от края ~1rem) */}
+      <div className="h-36 sm:h-32" aria-hidden />
     </>
   );
 }

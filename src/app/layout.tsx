@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -16,6 +16,13 @@ export const metadata: Metadata = {
   title: "Каталог Greenleaf — партнёрский прайс",
   description:
     "Персональная витрина продукции Greenleaf: уход, гигиена, товары для дома. Заказ и консультация у партнёра.",
+};
+
+/** safe-area для нижней панели и модалок на iPhone / в браузере */
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
