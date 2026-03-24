@@ -55,10 +55,12 @@ export type Partner = {
   tagline: string;
   about: string;
   whyMe: string;
-  /** E.164, например +79222252907 — для звонка и подстановки в мессенджеры */
+  /** E.164, например +79089286912 — для звонка и подстановки в мессенджеры */
   phone?: string;
   telegramUrl: string;
   whatsappUrl: string;
+  /** Ссылка на профиль / чат в мессенджере MAX (например https://max.ru/username) */
+  maxUrl?: string | null;
   /** Ссылка «Стать партнёром»; если не задана — открывается WhatsApp с текстом заявки */
   becomePartnerUrl?: string | null;
   refCode: string;

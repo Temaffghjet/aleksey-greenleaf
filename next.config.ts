@@ -17,7 +17,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/",
-        destination: "/partner/natalya-matveeva",
+        destination: "/partner/marina-sokolnikova",
         permanent: false,
       },
     ];

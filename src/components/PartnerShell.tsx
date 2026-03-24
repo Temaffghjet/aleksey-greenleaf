@@ -172,6 +172,7 @@ export function PartnerShell({
       <StickyContact
         telegramUrl={partner.telegramUrl}
         whatsappUrl={partner.whatsappUrl}
+        maxUrl={partner.maxUrl}
         onOrderClick={() => openLead()}
         avatarUrl={partner.avatar}
         partnerName={partner.name}

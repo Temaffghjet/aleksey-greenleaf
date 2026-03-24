@@ -60,6 +60,16 @@ export function ProductDetailClient({ product, partner, refParam }: Props) {
             >
               WhatsApp
             </a>
+            {partner.maxUrl?.trim() ? (
+              <a
+                href={partner.maxUrl.trim()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-[#7c3aed]/35 px-6 py-3 text-sm font-semibold text-[#5b21b6]"
+              >
+                MAX
+              </a>
+            ) : null}
           </div>
           {product.videoUrl ? (
             <div className="mt-8">

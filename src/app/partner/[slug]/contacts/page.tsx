@@ -81,6 +81,19 @@ export default async function ContactsPage({ params, searchParams }: Props) {
               написать в WhatsApp
             </a>
           </li>
+          {partner.maxUrl?.trim() ? (
+            <li>
+              <span className="text-black/50">MAX: </span>
+              <a
+                href={partner.maxUrl.trim()}
+                className="font-medium text-[#5b21b6] hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                написать в MAX
+              </a>
+            </li>
+          ) : null}
         </ul>
         <p className="mt-8 text-sm leading-relaxed text-black/65">
           Укажите в сообщении интересующие позиции и удобный способ связи —

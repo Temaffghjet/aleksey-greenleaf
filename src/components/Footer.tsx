@@ -46,6 +46,16 @@ export function Footer({ partner, refParam }: Props) {
           >
             WhatsApp — написать
           </a>
+          {partner.maxUrl?.trim() ? (
+            <a
+              href={partner.maxUrl.trim()}
+              className="text-[#5b21b6] hover:underline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              MAX — написать
+            </a>
+          ) : null}
           <Link
             href={withRef(`${base}/contacts`, refParam)}
             className="text-black/60 hover:text-[var(--brand)]"

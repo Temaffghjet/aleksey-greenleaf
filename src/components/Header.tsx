@@ -73,6 +73,16 @@ export function Header({ partner, refParam }: Props) {
           >
             WhatsApp
           </a>
+          {partner.maxUrl?.trim() ? (
+            <a
+              href={partner.maxUrl.trim()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full border border-[#7c3aed]/35 bg-[#f5f3ff] px-3 py-1.5 text-xs font-medium text-[#5b21b6] transition hover:bg-[#ede9fe]"
+            >
+              MAX
+            </a>
+          ) : null}
         </div>
       </div>
     </header>

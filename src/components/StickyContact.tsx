@@ -8,6 +8,7 @@ import { telHref } from "@/lib/contact";
 type Props = {
   telegramUrl: string;
   whatsappUrl: string;
+  maxUrl?: string | null;
   onOrderClick: () => void;
   /** Фото партнёра рядом с кнопками заявки */
   avatarUrl?: string;
@@ -18,6 +19,7 @@ type Props = {
 export function StickyContact({
   telegramUrl,
   whatsappUrl,
+  maxUrl,
   onOrderClick,
   avatarUrl,
   partnerName,
@@ -70,12 +72,12 @@ export function StickyContact({
             </a>
           ) : null}
         </div>
-        <div className="mt-1 flex min-w-0 shrink gap-2 border-t border-black/[0.06] px-2 pb-2.5 pt-2.5 sm:mt-0 sm:ml-2 sm:flex-1 sm:items-center sm:justify-end sm:border-t-0 sm:px-0 sm:pb-2 sm:pt-0 sm:pl-2">
+        <div className="mt-1 flex min-w-0 shrink flex-wrap gap-2 border-t border-black/[0.06] px-2 pb-2.5 pt-2.5 sm:mt-0 sm:ml-2 sm:flex-1 sm:items-center sm:justify-end sm:border-t-0 sm:px-0 sm:pb-2 sm:pt-0 sm:pl-2">
           <a
             href={telegramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-[40px] flex-1 rounded-full border-2 border-[#229ED9] bg-[#229ED9]/[0.06] px-3 py-2 text-center text-[11px] font-semibold leading-tight text-[#0088cc] transition hover:bg-[#229ED9]/10 sm:min-h-0 sm:flex-none sm:px-4 sm:py-2.5 sm:text-sm"
+            className="min-h-[40px] flex-1 rounded-full border-2 border-[#229ED9] bg-[#229ED9]/[0.06] px-3 py-2 text-center text-[11px] font-semibold leading-tight text-[#0088cc] transition hover:bg-[#229ED9]/10 sm:min-h-0 sm:min-w-[7rem] sm:flex-none sm:px-4 sm:py-2.5 sm:text-sm"
           >
             Telegram
           </a>
@@ -83,10 +85,20 @@ export function StickyContact({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-[40px] flex-1 rounded-full border-2 border-[#25D366] bg-[#25D366]/[0.06] px-3 py-2 text-center text-[11px] font-semibold leading-tight text-[#128C7E] transition hover:bg-[#25D366]/10 sm:min-h-0 sm:flex-none sm:px-4 sm:py-2.5 sm:text-sm"
+            className="min-h-[40px] flex-1 rounded-full border-2 border-[#25D366] bg-[#25D366]/[0.06] px-3 py-2 text-center text-[11px] font-semibold leading-tight text-[#128C7E] transition hover:bg-[#25D366]/10 sm:min-h-0 sm:min-w-[7rem] sm:flex-none sm:px-4 sm:py-2.5 sm:text-sm"
           >
             WhatsApp
           </a>
+          {maxUrl?.trim() ? (
+            <a
+              href={maxUrl.trim()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[40px] flex-1 rounded-full border-2 border-[#7c3aed] bg-[#7c3aed]/[0.08] px-3 py-2 text-center text-[11px] font-semibold leading-tight text-[#5b21b6] transition hover:bg-[#7c3aed]/12 sm:min-h-0 sm:min-w-[7rem] sm:flex-none sm:px-4 sm:py-2.5 sm:text-sm"
+            >
+              MAX
+            </a>
+          ) : null}
         </div>
       </div>
     </div>
