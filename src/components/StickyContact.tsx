@@ -96,7 +96,7 @@ export function StickyContact({
               rel="noopener noreferrer"
               className="min-h-[40px] flex-1 rounded-full border-2 border-[#7c3aed] bg-[#7c3aed]/[0.08] px-3 py-2 text-center text-[11px] font-semibold leading-tight text-[#5b21b6] transition hover:bg-[#7c3aed]/12 sm:min-h-0 sm:min-w-[7rem] sm:flex-none sm:px-4 sm:py-2.5 sm:text-sm"
             >
-              MAX
+              Gem Space
             </a>
           ) : null}
         </div>

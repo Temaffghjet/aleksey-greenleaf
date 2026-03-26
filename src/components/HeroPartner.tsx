@@ -69,7 +69,7 @@ export function HeroPartner({ partner, onBecomePartner }: Props) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center rounded-full border border-[#7c3aed]/35 bg-white px-6 py-3 text-sm font-semibold text-[#5b21b6] shadow-sm transition hover:border-[#7c3aed]/55 hover:bg-[#7c3aed]/[0.06]"
                 >
-                  MAX
+                  Gem Space
                 </a>
               ) : null}
               {partner.phone ? (

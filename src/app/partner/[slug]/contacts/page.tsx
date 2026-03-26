@@ -83,14 +83,14 @@ export default async function ContactsPage({ params, searchParams }: Props) {
           </li>
           {partner.maxUrl?.trim() ? (
             <li>
-              <span className="text-black/50">MAX: </span>
+              <span className="text-black/50">Gem Space: </span>
               <a
                 href={partner.maxUrl.trim()}
                 className="font-medium text-[#5b21b6] hover:underline"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                написать в MAX
+                написать в Gem Space
               </a>
             </li>
           ) : null}

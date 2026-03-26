@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { getProductsForCategory, searchProducts } from "@/lib/catalog";
 import type { Category, Partner, Product } from "@/lib/types";
 import { BrandsSection } from "./BrandsSection";
@@ -26,6 +26,22 @@ export function PartnerShell({
   categories,
   refParam,
 }: Props) {
+  useEffect(() => {
+    const onVideoPlay = (event: Event) => {
+      const current = event.target;
+      if (!(current instanceof HTMLVideoElement)) return;
+
+      document.querySelectorAll("video").forEach((video) => {
+        if (video !== current && !video.paused) {
+          video.pause();
+        }
+      });
+    };
+
+    document.addEventListener("play", onVideoPlay, true);
+    return () => document.removeEventListener("play", onVideoPlay, true);
+  }, []);
+
   const sortedCategories = useMemo(
     () => [...categories].sort((a, b) => a.sortOrder - b.sortOrder),
     [categories],

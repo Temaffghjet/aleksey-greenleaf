@@ -53,7 +53,7 @@ export function Footer({ partner, refParam }: Props) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              MAX — написать
+              Gem Space — написать
             </a>
           ) : null}
           <Link

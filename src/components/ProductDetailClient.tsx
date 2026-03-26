@@ -67,7 +67,7 @@ export function ProductDetailClient({ product, partner, refParam }: Props) {
                 rel="noopener noreferrer"
                 className="rounded-full border border-[#7c3aed]/35 px-6 py-3 text-sm font-semibold text-[#5b21b6]"
               >
-                MAX
+                Gem Space
               </a>
             ) : null}
           </div>
