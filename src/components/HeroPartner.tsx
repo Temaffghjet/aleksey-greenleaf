@@ -92,7 +92,7 @@ export function HeroPartner({ partner, onBecomePartner }: Props) {
                 />
               </div>
               <p className="text-sm text-black/65">
-                Ваши фото и видео о компании — в блоках ниже; описания товаров
+                Фото и видео о компании — в блоках ниже; описания товаров
                 открываются в карточке «Подробнее».
               </p>
             </div>
