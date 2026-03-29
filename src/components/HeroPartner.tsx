@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { formatRuPhoneDisplay, telHref } from "@/lib/contact";
+import { telHref } from "@/lib/contact";
 import type { Partner } from "@/lib/types";
 
 type Props = {
@@ -69,7 +69,7 @@ export function HeroPartner({ partner, onBecomePartner }: Props) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center rounded-full border border-[#7c3aed]/35 bg-white px-6 py-3 text-sm font-semibold text-[#5b21b6] shadow-sm transition hover:border-[#7c3aed]/55 hover:bg-[#7c3aed]/[0.06]"
                 >
-                  Gem Space
+                  MAX
                 </a>
               ) : null}
               {partner.phone ? (
@@ -81,17 +81,6 @@ export function HeroPartner({ partner, onBecomePartner }: Props) {
                 </a>
               ) : null}
             </div>
-            {partner.phone ? (
-              <p className="mt-3 text-sm text-black/55">
-                Телефон:{" "}
-                <a
-                  href={telHref(partner.phone)}
-                  className="font-medium text-[var(--brand)] hover:underline"
-                >
-                  {formatRuPhoneDisplay(partner.phone)}
-                </a>
-              </p>
-            ) : null}
             <div className="mt-8 flex items-center gap-4">
               <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full border-4 border-white shadow-md ring-2 ring-[var(--brand)]/35">
                 <Image

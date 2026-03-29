@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { formatRuPhoneDisplay, telHref } from "@/lib/contact";
+import { telHref } from "@/lib/contact";
 import { withRef } from "@/lib/links";
 import type { Partner } from "@/lib/types";
 
@@ -27,7 +27,7 @@ export function Footer({ partner, refParam }: Props) {
               href={telHref(partner.phone)}
               className="text-[var(--foreground)] hover:text-[var(--brand)]"
             >
-              {formatRuPhoneDisplay(partner.phone)} — позвонить
+              Позвонить
             </a>
           ) : null}
           <a
@@ -53,7 +53,7 @@ export function Footer({ partner, refParam }: Props) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Gem Space — написать
+              MAX — написать
             </a>
           ) : null}
           <Link

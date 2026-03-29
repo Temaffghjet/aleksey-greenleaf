@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getPartnerBySlug } from "@/lib/catalog";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { formatRuPhoneDisplay, telHref } from "@/lib/contact";
+import { telHref } from "@/lib/contact";
 import { withRef } from "@/lib/links";
 import type { Metadata } from "next";
 
@@ -54,9 +54,9 @@ export default async function ContactsPage({ params, searchParams }: Props) {
                 href={telHref(partner.phone)}
                 className="font-semibold text-[var(--foreground)] hover:text-[var(--brand)]"
               >
-                {formatRuPhoneDisplay(partner.phone)}
+                Позвонить
               </a>
-              <span className="text-sm text-black/45">— позвонить с телефона</span>
+              <span className="text-sm text-black/45">— с телефона</span>
             </li>
           ) : null}
           <li>
@@ -83,14 +83,14 @@ export default async function ContactsPage({ params, searchParams }: Props) {
           </li>
           {partner.maxUrl?.trim() ? (
             <li>
-              <span className="text-black/50">Gem Space: </span>
+                <span className="text-black/50">MAX: </span>
               <a
                 href={partner.maxUrl.trim()}
                 className="font-medium text-[#5b21b6] hover:underline"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                написать в Gem Space
+                написать в MAX
               </a>
             </li>
           ) : null}

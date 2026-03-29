@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { formatRuPhoneDisplay, telHref } from "@/lib/contact";
+import { telHref } from "@/lib/contact";
 import { withRef } from "@/lib/links";
 import type { Partner } from "@/lib/types";
 
@@ -52,7 +52,7 @@ export function Header({ partner, refParam }: Props) {
               href={telHref(partner.phone)}
               className="text-black/70 transition hover:text-[var(--brand)]"
             >
-              {formatRuPhoneDisplay(partner.phone)}
+              Позвонить
             </a>
           ) : null}
         </nav>
@@ -80,7 +80,7 @@ export function Header({ partner, refParam }: Props) {
               rel="noopener noreferrer"
               className="rounded-full border border-[#7c3aed]/35 bg-[#f5f3ff] px-3 py-1.5 text-xs font-medium text-[#5b21b6] transition hover:bg-[#ede9fe]"
             >
-              Gem Space
+              MAX
             </a>
           ) : null}
         </div>
