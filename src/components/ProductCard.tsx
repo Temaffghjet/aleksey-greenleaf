@@ -127,7 +127,10 @@ export function ProductCard({ product, onOrder }: Props) {
           </button>
           <button
             type="button"
-            onClick={() => onOrder(product)}
+            onClick={() => {
+              setDetailsOpen(false);
+              onOrder(product);
+            }}
             className="inline-flex min-h-[40px] min-w-[120px] flex-1 items-center justify-center rounded-full bg-[var(--brand)] py-2 text-xs font-semibold text-white"
           >
             Заказать
@@ -221,7 +224,10 @@ export function ProductCard({ product, onOrder }: Props) {
                           <div className="flex shrink-0 flex-wrap gap-2 border-t border-black/[0.06] bg-black/[0.02] px-4 py-3 sm:px-5 sm:py-4">
                             <button
                               type="button"
-                              onClick={() => onOrder(product)}
+                              onClick={() => {
+                                setDetailsOpen(false);
+                                onOrder(product);
+                              }}
                               className="inline-flex min-h-[44px] min-w-[140px] flex-1 items-center justify-center rounded-full bg-[var(--brand)] px-4 text-sm font-semibold text-white"
                             >
                               Заказать

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
 type Props = {
@@ -28,6 +28,7 @@ export function LeadForm({
   partnerAvatarUrl,
   source = "lead_form",
 }: Props) {
+  const [mounted, setMounted] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [telegram, setTelegram] = useState("");
@@ -35,6 +36,17 @@ export function LeadForm({
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  /** После успешной отправки `done` остаётся true — при следующем открытии снова показываем форму */
+  useLayoutEffect(() => {
+    if (!open) return;
+    setDone(false);
+    setError(null);
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -91,12 +103,11 @@ export function LeadForm({
     }
   }
 
-  if (!open) return null;
-  if (typeof document === "undefined") return null;
+  if (!open || !mounted) return null;
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex items-end justify-center sm:items-center sm:p-4"
+      className="fixed inset-0 z-[200] flex items-end justify-center sm:items-center sm:p-4"
       style={{
         paddingTop: "max(0.75rem, env(safe-area-inset-top))",
         paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))",
@@ -107,12 +118,12 @@ export function LeadForm({
     >
       <button
         type="button"
-        className="absolute inset-0 bg-black/45 backdrop-blur-[2px]"
+        className="absolute inset-0 z-0 bg-black/45 backdrop-blur-[2px]"
         aria-label="Закрыть"
         onClick={onClose}
       />
       <div
-        className="relative flex w-full max-w-md min-h-0 max-h-[min(92vh,calc(100dvh-1.5rem))] flex-col overflow-hidden rounded-t-2xl bg-white shadow-2xl sm:rounded-2xl"
+        className="relative z-10 flex w-full max-w-md min-h-0 max-h-[min(92vh,calc(100dvh-1.5rem))] flex-col overflow-hidden rounded-t-2xl bg-white shadow-2xl sm:rounded-2xl"
         role="dialog"
         aria-modal="true"
         aria-labelledby="lead-form-title"
