@@ -21,6 +21,7 @@ export function PartnerAvatar({ partner, sizePx = 80 }: Props) {
         src={partner.avatar}
         alt={partner.name}
         fill
+        unoptimized
         className="partner-avatar-fit-small"
         sizes={sizes}
       />

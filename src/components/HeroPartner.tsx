@@ -97,6 +97,7 @@ export function HeroPartner({ partner, onBecomePartner }: Props) {
                   src={partner.avatar}
                   alt={partner.name}
                   fill
+                  unoptimized
                   className="partner-avatar-fit-small"
                   sizes="60px"
                 />
@@ -129,6 +130,7 @@ export function HeroPartner({ partner, onBecomePartner }: Props) {
                   src={partner.avatar}
                   alt={partner.name}
                   fill
+                  unoptimized
                   className="partner-avatar-fit"
                   sizes="(max-width:1024px) 100vw, 400px"
                   priority
