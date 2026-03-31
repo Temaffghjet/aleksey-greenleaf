@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getPartnerBySlug } from "@/lib/catalog";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { telHref } from "@/lib/contact";
+import { formatRuPhoneDisplay, telHref } from "@/lib/contact";
 import { withRef } from "@/lib/links";
 import type { Metadata } from "next";
 
@@ -47,6 +47,19 @@ export default async function ContactsPage({ params, searchParams }: Props) {
           {partner.name}, {partner.city}
         </p>
         <ul className="mt-8 space-y-4 text-base">
+          {partner.stockCatalogUrl?.trim() ? (
+            <li>
+              <span className="text-black/50">Наличие: </span>
+              <a
+                href={partner.stockCatalogUrl.trim()}
+                className="font-medium text-[#2563eb] hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                товары в наличии (онлайн-витрина)
+              </a>
+            </li>
+          ) : null}
           {partner.phone ? (
             <li className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-2">
               <span className="text-black/50">Телефон</span>
@@ -54,9 +67,9 @@ export default async function ContactsPage({ params, searchParams }: Props) {
                 href={telHref(partner.phone)}
                 className="font-semibold text-[var(--foreground)] hover:text-[var(--brand)]"
               >
-                Позвонить
+                {formatRuPhoneDisplay(partner.phone)}
               </a>
-              <span className="text-sm text-black/45">— с телефона</span>
+              <span className="text-sm text-black/45">— звонок и WhatsApp</span>
             </li>
           ) : null}
           <li>

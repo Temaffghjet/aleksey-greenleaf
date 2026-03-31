@@ -63,6 +63,8 @@ export type Partner = {
   maxUrl?: string | null;
   /** Ссылка «Стать партнёром»; если не задана — открывается WhatsApp с текстом заявки */
   becomePartnerUrl?: string | null;
+  /** Публичная витрина с актуальным наличием (например МойСклад) */
+  stockCatalogUrl?: string | null;
   refCode: string;
   /** @deprecated используйте heroVideos */
   videoEmbedUrl: string | null;

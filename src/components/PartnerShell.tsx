@@ -114,6 +114,47 @@ export function PartnerShell({
         </p>
       </section>
 
+      {partner.stockCatalogUrl?.trim() ? (
+        <section
+          aria-label="Проверка наличия товаров"
+          className="border-t border-black/5 bg-gradient-to-b from-[#eff6ff] via-white to-white"
+        >
+          <div className="mx-auto max-w-6xl px-4 pb-10 pt-2">
+            <div className="flex flex-col gap-5 rounded-2xl border border-blue-200/60 bg-white/90 p-5 shadow-[0_8px_30px_rgba(37,99,235,0.08)] ring-1 ring-blue-500/5 md:flex-row md:items-center md:justify-between md:gap-8 md:p-6">
+              <div className="min-w-0">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-blue-600/90">
+                  Перед выбором в каталоге
+                </p>
+                <h2 className="mt-1.5 text-lg font-bold tracking-tight text-[var(--foreground)] md:text-xl">
+                  Сначала посмотрите, что есть в наличии
+                </h2>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-black/60">
+                  Онлайн-витрина с актуальными остатками — отдельно от прайса ниже.
+                  Увидели нужное — напишите в Telegram или WhatsApp, помогу с
+                  заказом.
+                </p>
+              </div>
+              <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center">
+                <a
+                  href={partner.stockCatalogUrl.trim()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center rounded-full bg-[#2563eb] px-7 py-3.5 text-center text-sm font-semibold text-white shadow-md shadow-blue-600/25 transition hover:bg-[#1d4ed8] hover:brightness-[1.02]"
+                >
+                  Проверить наличие
+                </a>
+                <a
+                  href="#catalog"
+                  className="inline-flex items-center justify-center rounded-full border border-black/12 bg-white px-5 py-3 text-center text-sm font-medium text-black/70 transition hover:border-black/20 hover:bg-black/[0.02]"
+                >
+                  К прайсу ниже
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       <section id="catalog" className="scroll-mt-24 border-t border-black/5 bg-white py-10">
         <div className="mx-auto max-w-6xl px-4">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">

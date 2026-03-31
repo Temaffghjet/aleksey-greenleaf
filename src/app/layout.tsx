@@ -23,7 +23,7 @@ function withProtocol(url: string) {
 
 const siteUrl = withProtocol(siteUrlRaw.trim());
 
-const defaultTitle = "Каталог Greenleaf — партнёрский прайс";
+const defaultTitle = "Оксана Худякова — каталог Greenleaf";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     title: defaultTitle,
     description: LINK_DESCRIPTION,
     type: "website",
-    siteName: "Greenleaf",
+    siteName: "Оксана Худякова · Greenleaf",
     locale: "ru_RU",
   },
   twitter: {

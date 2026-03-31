@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { telHref } from "@/lib/contact";
+import { formatRuPhoneDisplay, telHref } from "@/lib/contact";
 
 type Props = {
   telegramUrl: string;
@@ -51,7 +51,7 @@ export function StickyContact({
                 src={avatarUrl}
                 alt={partnerName ? `Фото: ${partnerName}` : "Партнёр"}
                 fill
-                className="object-cover"
+                className="partner-avatar-fit"
                 sizes="44px"
               />
             </div>
@@ -68,7 +68,7 @@ export function StickyContact({
               href={telHref(phone)}
               className="min-h-[44px] shrink-0 rounded-full border border-black/12 bg-white px-3 py-2.5 text-center text-[11px] font-semibold leading-tight text-[var(--foreground)] transition hover:border-black/20 hover:bg-black/[0.02] sm:min-h-0 sm:px-5 sm:py-2.5 sm:text-sm"
             >
-              Позвонить
+              {formatRuPhoneDisplay(phone)}
             </a>
           ) : null}
         </div>

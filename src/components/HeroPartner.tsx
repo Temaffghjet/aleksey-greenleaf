@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { telHref } from "@/lib/contact";
+import { formatRuPhoneDisplay, telHref } from "@/lib/contact";
 import type { Partner } from "@/lib/types";
 
 type Props = {
@@ -33,6 +33,16 @@ export function HeroPartner({ partner, onBecomePartner }: Props) {
               {partner.tagline}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
+              {partner.stockCatalogUrl?.trim() ? (
+                <a
+                  href={partner.stockCatalogUrl.trim()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center rounded-full bg-[#2563eb] px-6 py-3 text-sm font-semibold text-white shadow-md shadow-blue-600/25 transition hover:brightness-105"
+                >
+                  Товары в наличии
+                </a>
+              ) : null}
               <a
                 href="#catalog"
                 className="inline-flex items-center justify-center rounded-full bg-[var(--brand)] px-6 py-3 text-sm font-semibold text-white shadow-md shadow-[var(--brand)]/25 transition hover:brightness-105"
@@ -77,18 +87,18 @@ export function HeroPartner({ partner, onBecomePartner }: Props) {
                   href={telHref(partner.phone)}
                   className="inline-flex items-center justify-center rounded-full border border-black/10 bg-white px-6 py-3 text-sm font-semibold text-[var(--foreground)] shadow-sm transition hover:border-[var(--brand)]/40"
                 >
-                  Позвонить
+                  {formatRuPhoneDisplay(partner.phone)}
                 </a>
               ) : null}
             </div>
             <div className="mt-8 flex items-center gap-4">
-              <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full border-4 border-white shadow-md ring-2 ring-[var(--brand)]/35">
+              <div className="relative h-[60px] w-[60px] shrink-0 overflow-hidden rounded-full border-4 border-white shadow-md ring-2 ring-[var(--brand)]/35">
                 <Image
                   src={partner.avatar}
                   alt={partner.name}
                   fill
-                  className="object-cover"
-                  sizes="80px"
+                  className="partner-avatar-fit"
+                  sizes="60px"
                 />
               </div>
               <p className="text-sm text-black/65">
@@ -119,7 +129,7 @@ export function HeroPartner({ partner, onBecomePartner }: Props) {
                   src={partner.avatar}
                   alt={partner.name}
                   fill
-                  className="object-cover"
+                  className="partner-avatar-fit"
                   sizes="(max-width:1024px) 100vw, 400px"
                   priority
                 />

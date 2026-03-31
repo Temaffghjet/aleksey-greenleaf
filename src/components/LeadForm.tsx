@@ -137,7 +137,7 @@ export function LeadForm({
                     src={partnerAvatarUrl}
                     alt={partnerName ? partnerName : "Партнёр"}
                     fill
-                    className="object-cover"
+                    className="partner-avatar-fit"
                     sizes="56px"
                   />
                 </div>

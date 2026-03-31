@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
-import { telHref } from "@/lib/contact";
+import { PartnerAvatar } from "@/components/PartnerAvatar";
+import { formatRuPhoneDisplay, telHref } from "@/lib/contact";
 import { withRef } from "@/lib/links";
 import type { Partner } from "@/lib/types";
 
@@ -13,20 +13,12 @@ export function Header({ partner, refParam }: Props) {
   const base = `/partner/${partner.slug}`;
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--brand)]/10 bg-[#fbfefc]/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5">
         <Link
           href={withRef(base, refParam)}
           className="flex items-center gap-3 min-w-0"
         >
-          <span className="relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full bg-[var(--brand)] ring-2 ring-[var(--brand)]/25">
-            <Image
-              src={partner.avatar}
-              alt={partner.name}
-              fill
-              className="object-cover"
-              sizes="40px"
-            />
-          </span>
+          <PartnerAvatar partner={partner} />
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold text-[var(--foreground)]">
               {partner.name}
@@ -41,6 +33,16 @@ export function Header({ partner, refParam }: Props) {
           >
             Каталог
           </a>
+          {partner.stockCatalogUrl?.trim() ? (
+            <a
+              href={partner.stockCatalogUrl.trim()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-black/70 transition hover:text-[#2563eb]"
+            >
+              В наличии
+            </a>
+          ) : null}
           <Link
             href={withRef(`${base}/contacts`, refParam)}
             className="text-black/70 transition hover:text-[var(--brand)]"
@@ -52,7 +54,7 @@ export function Header({ partner, refParam }: Props) {
               href={telHref(partner.phone)}
               className="text-black/70 transition hover:text-[var(--brand)]"
             >
-              Позвонить
+              {formatRuPhoneDisplay(partner.phone)}
             </a>
           ) : null}
         </nav>

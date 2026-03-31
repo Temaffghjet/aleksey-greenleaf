@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const partner = getPartnerBySlug(slug);
   if (!partner) return { title: "Партнёр не найден" };
-  const title = `${partner.name} — ${partner.city} | Greenleaf`;
+  const title = `${partner.name} — ${partner.city} · Greenleaf`;
   const canonicalPath = `/partner/${slug}`;
   /** Превью ссылок — фиксированный текст, не из JSON (чтобы совпадал с макетом и не «плыл») */
   const description = LINK_DESCRIPTION;
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       type: "website",
-      siteName: "Greenleaf",
+      siteName: "Оксана Худякова · Greenleaf",
       locale: "ru_RU",
       url: canonicalPath,
     },

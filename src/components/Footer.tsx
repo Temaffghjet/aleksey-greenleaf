@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PartnerAvatar } from "@/components/PartnerAvatar";
 import { telHref } from "@/lib/contact";
 import { withRef } from "@/lib/links";
 import type { Partner } from "@/lib/types";
@@ -13,12 +14,15 @@ export function Footer({ partner, refParam }: Props) {
   return (
     <footer className="mt-auto border-t border-black/5 bg-white py-10">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 md:flex-row md:justify-between">
-        <div>
-          <p className="font-semibold text-[var(--foreground)]">
-            {partner.name}
-          </p>
-          <p className="text-sm text-black/60">{partner.city}</p>
-          <p className="mt-3 max-w-sm text-sm text-black/55">{partner.about}</p>
+        <div className="flex gap-4">
+          <PartnerAvatar partner={partner} />
+          <div className="min-w-0">
+            <p className="font-semibold text-[var(--foreground)]">
+              {partner.name}
+            </p>
+            <p className="text-sm text-black/60">{partner.city}</p>
+            <p className="mt-3 max-w-sm text-sm text-black/55">{partner.about}</p>
+          </div>
         </div>
         <div className="flex flex-col gap-2 text-sm">
           <span className="font-medium text-black/80">Связь</span>

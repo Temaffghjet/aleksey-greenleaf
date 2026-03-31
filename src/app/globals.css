@@ -23,3 +23,11 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
 }
+
+/*
+ * Аватар: cover; это фото — лицо справа вверху, логотип слева: кадр вправо и чуть вверх.
+ */
+.partner-avatar-fit {
+  object-fit: cover;
+  object-position: 76% 22%;
+}
