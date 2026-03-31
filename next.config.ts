@@ -24,6 +24,8 @@ const nextConfig: NextConfig = {
   },
 
   images: {
+    /** На проде бывают 402 от оптимизатора изображений — берём картинки напрямую. */
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",

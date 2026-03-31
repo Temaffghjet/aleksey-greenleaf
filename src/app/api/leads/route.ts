@@ -125,6 +125,17 @@ export async function POST(request: Request) {
       );
     }
 
+    if (isVercel()) {
+      return NextResponse.json(
+        {
+          error:
+            "Заявка не отправлена. Проверьте в Vercel переменные TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID (или TELEGRAM_CHAT_IDS), а также что пользователь с chat_id нажал /start у бота.",
+          detail: tg.error ?? dbError ?? undefined,
+        },
+        { status: 503 },
+      );
+    }
+
     return NextResponse.json(
       {
         error: "Не удалось сохранить заявку",
