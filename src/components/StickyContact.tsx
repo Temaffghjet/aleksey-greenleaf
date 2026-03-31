@@ -51,7 +51,7 @@ export function StickyContact({
                 src={avatarUrl}
                 alt={partnerName ? `Фото: ${partnerName}` : "Партнёр"}
                 fill
-                className="partner-avatar-fit"
+                className="partner-avatar-fit-small"
                 sizes="44px"
               />
             </div>

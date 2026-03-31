@@ -31,3 +31,9 @@ body {
   object-fit: cover;
   object-position: 76% 22%;
 }
+
+/* Для маленьких круглых аватаров — более центрированный портрет */
+.partner-avatar-fit-small {
+  object-fit: cover;
+  object-position: 52% 34%;
+}

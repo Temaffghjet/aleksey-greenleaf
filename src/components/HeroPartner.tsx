@@ -97,7 +97,7 @@ export function HeroPartner({ partner, onBecomePartner }: Props) {
                   src={partner.avatar}
                   alt={partner.name}
                   fill
-                  className="partner-avatar-fit"
+                  className="partner-avatar-fit-small"
                   sizes="60px"
                 />
               </div>
