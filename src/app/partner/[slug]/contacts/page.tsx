@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getPartnerBySlug } from "@/lib/catalog";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { StockCatalogLink } from "@/components/StockCatalogLink";
 import { formatRuPhoneDisplay, telHref } from "@/lib/contact";
 import { withRef } from "@/lib/links";
 import type { Metadata } from "next";
@@ -48,16 +49,14 @@ export default async function ContactsPage({ params, searchParams }: Props) {
         </p>
         <ul className="mt-8 space-y-4 text-base">
           {partner.stockCatalogUrl?.trim() ? (
-            <li>
-              <span className="text-black/50">Наличие: </span>
-              <a
-                href={partner.stockCatalogUrl.trim()}
-                className="font-medium text-[#2563eb] hover:underline"
-                target="_blank"
-                rel="noopener noreferrer"
+            <li className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+              <span className="text-black/50">Наличие:</span>
+              <StockCatalogLink
+                partner={partner}
+                className="inline cursor-pointer border-0 bg-transparent p-0 text-left text-base font-medium text-[#2563eb] underline-offset-2 hover:underline"
               >
                 товары в наличии (онлайн-витрина)
-              </a>
+              </StockCatalogLink>
             </li>
           ) : null}
           {partner.phone ? (

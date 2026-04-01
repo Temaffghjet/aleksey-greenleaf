@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { getProductsForCategory, searchProducts } from "@/lib/catalog";
 import type { Category, Partner, Product } from "@/lib/types";
+import { StockCatalogLink } from "@/components/StockCatalogLink";
 import { BrandsSection } from "./BrandsSection";
 import { CatalogNavStrip } from "./CatalogNavStrip";
 import { CompanyAbout } from "./CompanyAbout";
@@ -129,20 +130,20 @@ export function PartnerShell({
                   Сначала посмотрите, что есть в наличии
                 </h2>
                 <p className="mt-2 max-w-2xl text-sm leading-relaxed text-black/60">
-                  Онлайн-витрина с актуальными остатками — отдельно от прайса ниже.
-                  Увидели нужное — напишите в Telegram или WhatsApp, помогу с
-                  заказом.
+                  Онлайн-витрина с актуальными остатками — отдельно от прайса
+                  ниже. На витрине указаны партнёрские цены; без статуса партнёра
+                  розница обычно около ×2 — уточняйте у меня. Перед переходом
+                  откроется напоминание: в заказе нужно указать ваш телефон,
+                  мой телефон и код партнёра (ref), чтобы заказ не потерялся.
                 </p>
               </div>
               <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center">
-                <a
-                  href={partner.stockCatalogUrl.trim()}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <StockCatalogLink
+                  partner={partner}
                   className="inline-flex items-center justify-center rounded-full bg-[#2563eb] px-7 py-3.5 text-center text-sm font-semibold text-white shadow-md shadow-blue-600/25 transition hover:bg-[#1d4ed8] hover:brightness-[1.02]"
                 >
                   Проверить наличие
-                </a>
+                </StockCatalogLink>
                 <a
                   href="#catalog"
                   className="inline-flex items-center justify-center rounded-full border border-black/12 bg-white px-5 py-3 text-center text-sm font-medium text-black/70 transition hover:border-black/20 hover:bg-black/[0.02]"

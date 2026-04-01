@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { StockCatalogLink } from "@/components/StockCatalogLink";
 import { formatRuPhoneDisplay, telHref } from "@/lib/contact";
 import type { Partner } from "@/lib/types";
 
@@ -34,14 +35,12 @@ export function HeroPartner({ partner, onBecomePartner }: Props) {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               {partner.stockCatalogUrl?.trim() ? (
-                <a
-                  href={partner.stockCatalogUrl.trim()}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <StockCatalogLink
+                  partner={partner}
                   className="inline-flex items-center justify-center rounded-full bg-[#2563eb] px-6 py-3 text-sm font-semibold text-white shadow-md shadow-blue-600/25 transition hover:brightness-105"
                 >
                   Товары в наличии
-                </a>
+                </StockCatalogLink>
               ) : null}
               <a
                 href="#catalog"

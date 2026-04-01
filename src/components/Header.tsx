@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PartnerAvatar } from "@/components/PartnerAvatar";
+import { StockCatalogLink } from "@/components/StockCatalogLink";
 import { formatRuPhoneDisplay, telHref } from "@/lib/contact";
 import { withRef } from "@/lib/links";
 import type { Partner } from "@/lib/types";
@@ -34,14 +35,12 @@ export function Header({ partner, refParam }: Props) {
             Каталог
           </a>
           {partner.stockCatalogUrl?.trim() ? (
-            <a
-              href={partner.stockCatalogUrl.trim()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-black/70 transition hover:text-[#2563eb]"
+            <StockCatalogLink
+              partner={partner}
+              className="inline cursor-pointer border-0 bg-transparent p-0 text-sm font-inherit text-black/70 transition hover:text-[#2563eb]"
             >
               В наличии
-            </a>
+            </StockCatalogLink>
           ) : null}
           <Link
             href={withRef(`${base}/contacts`, refParam)}
