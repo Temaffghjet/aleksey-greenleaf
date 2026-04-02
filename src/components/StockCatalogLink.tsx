@@ -12,7 +12,7 @@ type Props = {
 };
 
 /**
- * Перед открытием витрины МойСклад показываем правила: ref, телефоны, цены партнёр vs розница.
+ * Перед витриной МойСклад: ФИО и телефон партнёра, в комментарии — код ru… и данные заказчика, номер заказа Оксане.
  */
 export function StockCatalogLink({ partner, className, children }: Props) {
   const url = partner.stockCatalogUrl?.trim();
@@ -55,33 +55,39 @@ export function StockCatalogLink({ partner, className, children }: Props) {
           id="stock-catalog-title"
           className="text-lg font-bold text-[var(--foreground)]"
         >
-          Перед заказом на витрине наличия
+          Как оформить заказ на витрине
         </h2>
-        <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-relaxed text-black/80">
+        <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-black/80">
           <li>
-            <strong>В комментарии к заказу</strong> обязательно укажите:{" "}
-            <strong>ваш контактный телефон</strong>
+            <strong>При оформлении заказа</strong> укажите данные партнёра:{" "}
+            <strong>ФИО — {partner.name}</strong>
             {phoneDisplay ? (
               <>
-                , <strong>телефон партнёра {phoneDisplay}</strong>
+                , <strong>телефон партнёра — {phoneDisplay}</strong>
               </>
             ) : null}
-            , <strong>код партнёра (ref): {partner.refCode}</strong>. Так
-            сервис поймёт, что заказ оформляется через меня, и не перепутает
-            получателей при звонках.
+            . Так сервис поймёт, что заказ идёт через меня.
+          </li>
+          <li>
+            <strong>В комментарии к заказу</strong> напишите:{" "}
+            <strong>код партнёра {partner.refCode}</strong>,{" "}
+            <strong>фамилию и имя заказчика</strong>,{" "}
+            <strong>контактный телефон заказчика</strong> — чтобы не перепутали,
+            кому звонить.
+          </li>
+          <li>
+            <strong>После оформления</strong> в системе появится{" "}
+            <strong>номер заказа</strong> — обязательно{" "}
+            <strong>сообщите его мне</strong> в Telegram или WhatsApp, чтобы я
+            могла отследить и сопроводить заказ.
           </li>
           <li>
             Цены на витрине — <strong>партнёрские</strong>. Если вы не партнёр
             сети Greenleaf, розничная цена обычно{" "}
-            <strong>примерно в 2 раза выше</strong>, чем указано на витрине —
-            итоговую сумму уточняйте у меня <strong>до оплаты</strong>.
+            <strong>примерно в 2 раза выше</strong> — итог уточняйте у меня{" "}
+            <strong>до оплаты</strong>.
           </li>
-          <li>
-            Напишите мне в Telegram или WhatsApp <strong>до заказа или сразу
-            после</strong> — помогу с выбором и сопровождением, чтобы заказ
-            учли корректно.
-          </li>
-        </ul>
+        </ol>
         <div className="mt-6 flex flex-wrap justify-end gap-3">
           <button
             type="button"
