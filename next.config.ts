@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  /** Подстраховка: включить картинки партнёра в бандл функции превью (og-image читает их и с диска). */
+  outputFileTracingIncludes: {
+    "/partner/[slug]/opengraph-image": ["./public/partner/**"],
+  },
+
   /** Меньше шансов, что CDN отдаст старый HTML краулерам (Telegram кэширует превью отдельно). */
   async headers() {
     return [

@@ -7,15 +7,50 @@ export const alt = "Алексей Матвиенко — партнёр Greenle
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+function mimeOf(path: string): string {
+  return path.endsWith(".png")
+    ? "image/png"
+    : path.endsWith(".webp")
+      ? "image/webp"
+      : "image/jpeg";
+}
+
+/** Базовый домен сайта (origin), даже если в env указан путь. */
+function siteOrigin(): string {
+  const raw =
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "http://localhost:3000");
+  const withProto = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  try {
+    return new URL(withProto).origin;
+  } catch {
+    return withProto;
+  }
+}
+
+/**
+ * Картинка из public/ в data-URL.
+ * На Vercel функция не видит файлы public через fs — поэтому сначала берём по сети
+ * (статика отдаётся с самого домена), а fs.readFile оставляем как запасной путь.
+ */
 async function imageToDataUrl(publicPath: string): Promise<string | null> {
+  const mime = mimeOf(publicPath);
+
+  try {
+    const res = await fetch(new URL(publicPath, siteOrigin()));
+    if (res.ok) {
+      const buf = Buffer.from(await res.arrayBuffer());
+      return `data:${mime};base64,${buf.toString("base64")}`;
+    }
+  } catch {
+    /* ниже — запасной путь с диска */
+  }
+
   try {
     const rel = publicPath.replace(/^\//, "");
     const buf = await readFile(join(process.cwd(), "public", rel));
-    const mime = rel.endsWith(".png")
-      ? "image/png"
-      : rel.endsWith(".webp")
-        ? "image/webp"
-        : "image/jpeg";
     return `data:${mime};base64,${buf.toString("base64")}`;
   } catch {
     return null;
