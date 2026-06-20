@@ -12,9 +12,18 @@ type Props = {
   searchParams: Promise<{ from?: string }>;
 };
 
+/** Next 16 отдаёт динамические сегменты percent-кодированными — декодируем для поиска по slug. */
+function decodeSlug(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { productSlug } = await params;
-  const product = getProductBySlug(productSlug);
+  const product = getProductBySlug(decodeSlug(productSlug));
   if (!product) return { title: "Товар" };
   return {
     title: `${product.name} | Greenleaf`,
@@ -26,7 +35,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
   const { slug, productSlug } = await params;
   const { from: fromParam } = await searchParams;
   const partner = getPartnerBySlug(slug);
-  const product = getProductBySlug(productSlug);
+  const product = getProductBySlug(decodeSlug(productSlug));
   if (!partner || !product) notFound();
 
   const refEffective = fromParam ?? partner.refCode;

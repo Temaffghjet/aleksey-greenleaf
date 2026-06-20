@@ -7,7 +7,7 @@ import { formatRuPhoneDisplay, telHref } from "@/lib/contact";
 
 type Props = {
   telegramUrl: string;
-  whatsappUrl: string;
+  whatsappUrl?: string | null;
   maxUrl?: string | null;
   onOrderClick: () => void;
   /** Фото партнёра рядом с кнопками заявки */
@@ -82,14 +82,16 @@ export function StickyContact({
           >
             Telegram
           </a>
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="min-h-[40px] flex-1 rounded-full border-2 border-[#25D366] bg-[#25D366]/[0.06] px-3 py-2 text-center text-[11px] font-semibold leading-tight text-[#128C7E] transition hover:bg-[#25D366]/10 sm:min-h-0 sm:min-w-[7rem] sm:flex-none sm:px-4 sm:py-2.5 sm:text-sm"
-          >
-            WhatsApp
-          </a>
+          {whatsappUrl?.trim() ? (
+            <a
+              href={whatsappUrl.trim()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[40px] flex-1 rounded-full border-2 border-[#25D366] bg-[#25D366]/[0.06] px-3 py-2 text-center text-[11px] font-semibold leading-tight text-[#128C7E] transition hover:bg-[#25D366]/10 sm:min-h-0 sm:min-w-[7rem] sm:flex-none sm:px-4 sm:py-2.5 sm:text-sm"
+            >
+              WhatsApp
+            </a>
+          ) : null}
           {maxUrl?.trim() ? (
             <a
               href={maxUrl.trim()}

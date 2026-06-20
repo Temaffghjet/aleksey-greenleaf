@@ -42,14 +42,16 @@ export function Footer({ partner, refParam }: Props) {
           >
             Telegram — написать
           </a>
-          <a
-            href={partner.whatsappUrl}
-            className="text-[var(--brand)] hover:underline"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            WhatsApp — написать
-          </a>
+          {partner.whatsappUrl?.trim() ? (
+            <a
+              href={partner.whatsappUrl.trim()}
+              className="text-[var(--brand)] hover:underline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp — написать
+            </a>
+          ) : null}
           {partner.maxUrl?.trim() ? (
             <a
               href={partner.maxUrl.trim()}

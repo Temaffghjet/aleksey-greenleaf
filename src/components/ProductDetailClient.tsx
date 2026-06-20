@@ -52,14 +52,16 @@ export function ProductDetailClient({ product, partner, refParam }: Props) {
             >
               Написать менеджеру
             </a>
-            <a
-              href={partner.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full border border-black/10 px-6 py-3 text-sm font-medium text-black/70"
-            >
-              WhatsApp
-            </a>
+            {partner.whatsappUrl?.trim() ? (
+              <a
+                href={partner.whatsappUrl.trim()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-black/10 px-6 py-3 text-sm font-medium text-black/70"
+              >
+                WhatsApp
+              </a>
+            ) : null}
             {partner.maxUrl?.trim() ? (
               <a
                 href={partner.maxUrl.trim()}

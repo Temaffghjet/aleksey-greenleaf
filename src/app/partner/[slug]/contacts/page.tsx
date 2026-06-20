@@ -68,7 +68,7 @@ export default async function ContactsPage({ params, searchParams }: Props) {
               >
                 {formatRuPhoneDisplay(partner.phone)}
               </a>
-              <span className="text-sm text-black/45">— звонок и WhatsApp</span>
+              <span className="text-sm text-black/45">— звонок</span>
             </li>
           ) : null}
           <li>
@@ -82,17 +82,19 @@ export default async function ContactsPage({ params, searchParams }: Props) {
               написать в Telegram
             </a>
           </li>
-          <li>
-            <span className="text-black/50">WhatsApp: </span>
-            <a
-              href={partner.whatsappUrl}
-              className="font-medium text-[var(--brand)] hover:underline"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              написать в WhatsApp
-            </a>
-          </li>
+          {partner.whatsappUrl?.trim() ? (
+            <li>
+              <span className="text-black/50">WhatsApp: </span>
+              <a
+                href={partner.whatsappUrl.trim()}
+                className="font-medium text-[var(--brand)] hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                написать в WhatsApp
+              </a>
+            </li>
+          ) : null}
           {partner.maxUrl?.trim() ? (
             <li>
                 <span className="text-black/50">MAX: </span>

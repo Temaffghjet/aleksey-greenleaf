@@ -58,7 +58,8 @@ export type Partner = {
   /** E.164, например +79089286912 — для звонка и подстановки в мессенджеры */
   phone?: string;
   telegramUrl: string;
-  whatsappUrl: string;
+  /** Необязательно — если не задано, кнопка WhatsApp не показывается */
+  whatsappUrl?: string | null;
   /** Ссылка на профиль / чат в мессенджере MAX (например https://max.ru/username) */
   maxUrl?: string | null;
   /** Ссылка «Стать партнёром»; если не задана — открывается WhatsApp с текстом заявки */

@@ -12,7 +12,7 @@ type Props = {
 };
 
 /**
- * Перед витриной МойСклад: ФИО и телефон партнёра, в комментарии — код ru… и данные заказчика, номер заказа Оксане.
+ * Перед витриной МойСклад: ФИО и телефон партнёра, в комментарии — код ru… и данные заказчика, номер заказа Алексею.
  */
 export function StockCatalogLink({ partner, className, children }: Props) {
   const url = partner.stockCatalogUrl?.trim();
@@ -78,8 +78,8 @@ export function StockCatalogLink({ partner, className, children }: Props) {
           <li>
             <strong>После оформления</strong> в системе появится{" "}
             <strong>номер заказа</strong> — обязательно{" "}
-            <strong>сообщите его мне</strong> в Telegram или WhatsApp, чтобы я
-            могла отследить и сопроводить заказ.
+            <strong>сообщите его мне</strong> в Telegram, чтобы я мог отследить
+            и сопроводить заказ.
           </li>
           <li>
             Цены на витрине — <strong>партнёрские</strong>. Если вы не партнёр

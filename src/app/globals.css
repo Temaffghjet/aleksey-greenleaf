@@ -25,15 +25,15 @@ body {
 }
 
 /*
- * Аватар: cover; это фото — лицо справа вверху, логотип слева: кадр вправо и чуть вверх.
+ * Аватар: cover; фото Алексея — лицо по центру, чуть выше середины кадра.
  */
 .partner-avatar-fit {
   object-fit: cover;
-  object-position: 76% 22%;
+  object-position: 50% 35%;
 }
 
 /* Для маленьких круглых аватаров — более центрированный портрет */
 .partner-avatar-fit-small {
   object-fit: cover;
-  object-position: 52% 34%;
+  object-position: 50% 38%;
 }

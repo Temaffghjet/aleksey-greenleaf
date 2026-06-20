@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       type: "website",
-      siteName: "Оксана Худякова · Greenleaf",
+      siteName: "Алексей Матвиенко · Greenleaf",
       locale: "ru_RU",
       url: canonicalPath,
     },

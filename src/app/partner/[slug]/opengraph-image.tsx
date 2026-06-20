@@ -3,13 +3,13 @@ import { join } from "path";
 import { ImageResponse } from "next/og";
 import { getPartnerBySlug } from "@/lib/catalog";
 
-export const alt = "Оксана Худякова — партнёр Greenleaf";
+export const alt = "Алексей Матвиенко — партнёр Greenleaf";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-async function avatarToDataUrl(avatarPath: string): Promise<string | null> {
+async function imageToDataUrl(publicPath: string): Promise<string | null> {
   try {
-    const rel = avatarPath.replace(/^\//, "");
+    const rel = publicPath.replace(/^\//, "");
     const buf = await readFile(join(process.cwd(), "public", rel));
     const mime = rel.endsWith(".png")
       ? "image/png"
@@ -22,7 +22,7 @@ async function avatarToDataUrl(avatarPath: string): Promise<string | null> {
   }
 }
 
-/** Превью ссылки в Telegram / WhatsApp — то же фото, что и на сайте. */
+/** Превью ссылки в Telegram / мессенджерах — брендовый фон Greenleaf слева, фото и имя партнёра справа. */
 export default async function Image({
   params,
 }: {
@@ -33,9 +33,10 @@ export default async function Image({
   const name = partner?.name ?? "Greenleaf";
   const city = partner?.city ?? "";
 
-  const avatarDataUrl = partner?.avatar
-    ? await avatarToDataUrl(partner.avatar)
-    : null;
+  const [avatarDataUrl, brandDataUrl] = await Promise.all([
+    partner?.avatar ? imageToDataUrl(partner.avatar) : Promise.resolve(null),
+    imageToDataUrl("/partner/og-brand.jpg"),
+  ]);
 
   const font = await fetch(
     "https://fonts.gstatic.com/s/notosans/v42/o-0mIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjcz6L1SoM-jCpoiyAaBN9d.ttf",
@@ -49,53 +50,78 @@ export default async function Image({
           width: "100%",
           display: "flex",
           flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "flex-start",
-          gap: 48,
-          background: "linear-gradient(145deg, #14532d 0%, #15803d 45%, #4ade80 100%)",
+          background: "linear-gradient(145deg, #14532d 0%, #15803d 55%, #1f9d4d 100%)",
           color: "#f0fdf4",
-          padding: 56,
         }}
       >
-        {avatarDataUrl ? (
-          <img
-            src={avatarDataUrl}
-            width={300}
-            height={300}
-            alt=""
-            style={{
-              borderRadius: 150,
-              objectFit: "cover",
-              objectPosition: "76% 22%",
-              flexShrink: 0,
-            }}
-          />
-        ) : null}
+        {/* Левая часть — брендовая картинка GREENLEAF, правый текст обрезан кадрированием */}
         <div
           style={{
+            width: 624,
+            height: "100%",
             display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            flex: 1,
-            minWidth: 0,
+            overflow: "hidden",
+            flexShrink: 0,
           }}
         >
+          {brandDataUrl ? (
+            <img
+              src={brandDataUrl}
+              width={624}
+              height={630}
+              alt=""
+              style={{
+                width: 624,
+                height: 630,
+                objectFit: "cover",
+                objectPosition: "0% 50%",
+              }}
+            />
+          ) : null}
+        </div>
+
+        {/* Правая часть — фото партнёра, имя и подпись */}
+        <div
+          style={{
+            flex: 1,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: 48,
+            textAlign: "center",
+          }}
+        >
+          {avatarDataUrl ? (
+            <img
+              src={avatarDataUrl}
+              width={210}
+              height={210}
+              alt=""
+              style={{
+                borderRadius: 105,
+                objectFit: "cover",
+                objectPosition: "50% 35%",
+                border: "6px solid rgba(240,253,244,0.9)",
+              }}
+            />
+          ) : null}
           <div
             style={{
-              fontSize: 52,
+              fontSize: 46,
               fontWeight: 700,
-              lineHeight: 1.2,
-              maxWidth: 720,
+              lineHeight: 1.15,
+              marginTop: 28,
             }}
           >
             {name}
           </div>
           {city ? (
-            <div style={{ fontSize: 34, marginTop: 16, opacity: 0.95 }}>
+            <div style={{ fontSize: 28, marginTop: 12, opacity: 0.95 }}>
               {city}
             </div>
           ) : null}
-          <div style={{ fontSize: 26, marginTop: 28, opacity: 0.9 }}>
+          <div style={{ fontSize: 24, marginTop: 20, opacity: 0.9 }}>
             Официальный партнёр Greenleaf
           </div>
         </div>

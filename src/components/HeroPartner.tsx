@@ -63,14 +63,16 @@ export function HeroPartner({ partner, onBecomePartner }: Props) {
               >
                 Telegram
               </a>
-              <a
-                href={partner.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-full border border-[var(--brand)]/25 bg-white px-6 py-3 text-sm font-semibold text-[var(--foreground)] shadow-sm transition hover:border-[var(--brand)]/50 hover:bg-[var(--brand-light)]"
-              >
-                WhatsApp
-              </a>
+              {partner.whatsappUrl?.trim() ? (
+                <a
+                  href={partner.whatsappUrl.trim()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center rounded-full border border-[var(--brand)]/25 bg-white px-6 py-3 text-sm font-semibold text-[var(--foreground)] shadow-sm transition hover:border-[var(--brand)]/50 hover:bg-[var(--brand-light)]"
+                >
+                  WhatsApp
+                </a>
+              ) : null}
               {partner.maxUrl?.trim() ? (
                 <a
                   href={partner.maxUrl.trim()}

@@ -66,14 +66,16 @@ export function Header({ partner, refParam }: Props) {
           >
             Telegram
           </a>
-          <a
-            href={partner.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full bg-[var(--brand)] px-3 py-1.5 text-xs font-medium text-white transition hover:opacity-90"
-          >
-            WhatsApp
-          </a>
+          {partner.whatsappUrl?.trim() ? (
+            <a
+              href={partner.whatsappUrl.trim()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full bg-[var(--brand)] px-3 py-1.5 text-xs font-medium text-white transition hover:opacity-90"
+            >
+              WhatsApp
+            </a>
+          ) : null}
           {partner.maxUrl?.trim() ? (
             <a
               href={partner.maxUrl.trim()}
