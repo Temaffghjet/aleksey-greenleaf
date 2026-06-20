@@ -21,7 +21,20 @@ function withProtocol(url: string) {
   return /^https?:\/\//i.test(url) ? url : `https://${url}`;
 }
 
-const siteUrl = withProtocol(siteUrlRaw.trim());
+/**
+ * Базовый адрес для метатегов — ТОЛЬКО домен (origin), без пути.
+ * Если в NEXT_PUBLIC_SITE_URL случайно указан путь (например …/partner/slug),
+ * иначе og:image/og:url задваивают путь и превью ссылки в мессенджерах ломается.
+ */
+function toOrigin(url: string): string {
+  try {
+    return new URL(url).origin;
+  } catch {
+    return url;
+  }
+}
+
+const siteUrl = toOrigin(withProtocol(siteUrlRaw.trim()));
 
 const defaultTitle = "Алексей Матвиенко — каталог Greenleaf";
 
